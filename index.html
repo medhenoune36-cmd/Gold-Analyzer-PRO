@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold Analyzer PRO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:white;font-family:Arial;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center}
+h2{color:#f59e0b}
+select,input,button{padding:12px;border-radius:10px;border:1px solid #40516b;background:#1b2a40;color:white}
+.card{background:#19283d;padding:17px;border-radius:15px;margin:15px 0}
+button{background:#f59e0b;color:#101827;font-weight:bold;width:100%;margin-top:12px}
+nav{display:flex;gap:8px;margin-top:20px}
+nav button{flex:1;background:#25364d;color:white}
+.page{display:none}
+.page.show{display:block}
+input{width:100%;margin:8px 0}
+img{width:100%;margin-top:12px;border-radius:10px}
+small{color:#aebbd0}
+</style>
+</head>
+<body>
+<header>
+<h2>Gold Analyzer PRO</h2>
+<select id="language" onchange="changeLang()">
+<option value="ar">العربية</option>
+<option value="en">English</option>
+<option value="fr">Français</option>
+<option value="es">Español</option>
+<option value="pt">Português</option>
+</select>
+</header>
+
+<div class="card">
+<h3>XAUUSD 🟡</h3>
+<p>GOLD / USD - MT5</p>
+<label>Timeframe / الإطار الزمني</label>
+<select id="timeframe">
+<option>M5</option><option>M15</option>
+<option selected>M30</option><option>H1</option>
+<option>H4</option><option>D1</option>
+</select>
+</div>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('analysis')">Analysis</button>
+<button onclick="show('profile')">Profile</button>
+</nav>
+
+<section id="home" class="page show">
+<div class="card">
+<h3>مرحباً بك في Gold Analyzer PRO</h3>
+<p>منصة تحليل الذهب على MT5</p>
+<p>RSI - EMA 9 - EMA 21</p>
+<button onclick="show('analysis')">ابدأ التحليل</button>
+</div>
+</section>
+
+<section id="analysis" class="page">
+<div class="card">
+<h3>تحليل صورة الذهب</h3>
+<p>اختر صورة الشارت من هاتفك</p>
+<input type="file" accept="image/*" id="chart" onchange="previewImage()">
+<img id="preview" hidden>
+<label>الإطار الزمني</label>
+<select id="frame">
+<option>M5</option><option>M15</option>
+<option selected>M30</option><option>H1</option><option>H4</option>
+</select>
+<button onclick="analyze()">حلّل الصورة</button>
+<div id="result"></div>
+</div>
+<div class="card">
+<h3>إدارة الصفقة يدوياً</h3>
+<label>Entry</label><input id="entry" type="number" placeholder="سعر الدخول">
+<label>Stop Loss</label><input id="sl" type="number" placeholder="وقف الخسارة">
+<label>Take Profit</label><input id="tp" type="number" placeholder="هدف الربح">
+<button onclick="saveTrade()">حفظ الإعدادات</button>
+<div id="saved"></div>
+</div>
+</section>
+
+<section id="profile" class="page">
+<div class="card">
+<h3>Profile / الملف الشخصي</h3>
+<p>Gold Analyzer PRO</p>
+<p>تحكم كامل في إعدادات التطبيق.</p>
+<p>التداول اليدوي فقط - بدون فتح صفقات تلقائية.</p>
+</div>
+</section>
+
+<script>
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+document.getElementById(id).classList.add('show');
+}
+function previewImage(){
+let f=document.getElementById('chart').files[0];
+if(!f)return;
+let p=document.getElementById('preview');
+p.src=URL.createObjectURL(f);
+p.hidden=false;
+}
+function analyze(){
+if(!document.getElementById('chart').files.length){
+document.getElementById('result').innerHTML='<p>اختر صورة الشارت أولاً.</p>';
+return;
+}
+document.getElementById('result').innerHTML=
+'<p style="color:#fbbf24">تم تحميل الصورة بنجاح.</p><p>محرك التحليل الذكي غير مربوط بعد. لا توجد إشارة BUY أو SELL فعلية حالياً.</p>';
+}
+function saveTrade(){
+document.getElementById('saved').innerHTML=
+'<p style="color:#34d399">تم حفظ القيم في العرض الحالي.</p>';
+}
+function changeLang(){
+let l=document.getElementById('language').value;
+document.documentElement.lang=l;
+document.documentElement.dir=l==='ar'?'rtl':'ltr';
+}
+</script>
+</body>
+</html>
